@@ -57,6 +57,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Avalia falhas de segurança em código ou infraestrutura com foco defensivo e contextualizado | "Analise este app.py ou este servidor Ubuntu de laboratório." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -118,14 +119,46 @@ dio-agent/
 ├── README.md                Este guia
 ├── AGENTS.md                Definição do agente (lida pelo harness)
 ├── CLAUDE.md                Atalho para o Claude Code
+├── app.py                   Laboratório SQLite para testar mitigação de SQL Injection
 ├── agent/
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           Base de conhecimento (DIO + fundamentos de segurança)
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   └── vulnerability-analysis/  Skill de análise de vulnerabilidades (SKILL.md + README.md)
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
 ```
+
+---
+
+## 🛡️ Especialização em Cibersegurança (Desafio DIO)
+
+### O que foi especializado e por quê
+
+O **DIO Agent** foi especializado para atuar também como mentor de cibersegurança e AppSec. Em vez de responder com comandos prontos ou entregar soluções completas, o agente agora **entende o contexto primeiro**, avalia **impacto, probabilidade e severidade** considerando a **tríade CIA (Confidencialidade, Integridade e Disponibilidade)** e orienta a correção de forma estritamente defensiva e educativa.
+
+### Arquivos criados e alterados
+
+- [skills/vulnerability-analysis/SKILL.md](skills/vulnerability-analysis/SKILL.md): roteiro da skill com `name`, `description`, perguntas obrigatórias de contexto, formato padronizado de análise e validação pós-correção.
+- [skills/vulnerability-analysis/README.md](skills/vulnerability-analysis/README.md): explicação da skill para pessoas, com exemplos de uso e resumo da melhoria.
+- [agent/knowledge/security-basics.md](agent/knowledge/security-basics.md): base de conhecimento com vulnerabilidade, ameaça, risco, tríade CIA, matriz de severidade e boas práticas defensivas.
+- [agent/persona.md](agent/persona.md): inclusão de postura defensiva e da regra de nunca sugerir comandos de segurança antes de entender o contexto.
+- [AGENTS.md](AGENTS.md): registro de `security-basics.md` na base de conhecimento e de `vulnerability-analysis` na tabela de skills.
+- [app.py](app.py): exemplo de laboratório usado para testar SQL Injection por concatenação e validar a mitigação com consulta parametrizada.
+- [docs/evidencias-testes.md](docs/evidencias-testes.md): registro em Markdown dos testes executados no `app.py` (antes e depois da mitigação) e do comportamento do agente no cenário de servidor Ubuntu.
+
+### Melhoria escolhida
+
+Foi adotado um **formato padronizado de análise de risco** dentro de `skills/vulnerability-analysis/SKILL.md` (`Contexto`, `Vulnerabilidade`, `Tríade CIA afetada`, `Referência Técnica`, `Impacto`, `Probabilidade` e `Severidade Final`). Isso garante consistência para comparar casos distintos — desde uma falha de código em `app.py` até um servidor Ubuntu de laboratório exposto na internet.
+
+### Como rodar no harness
+
+1. Abra o terminal **dentro da pasta raiz do projeto** (a mesma que contém o `AGENTS.md`). Se rodar de outra pasta, o harness não encontrará as instruções nem as skills.
+2. Inicie o harness escolhido (ex.: `hermes`, Google Antigravity, Claude Code, Codex ou OpenCode).
+3. Teste enviando cenários como:
+   - *"Analise este `app.py` como especialista em AppSec."*
+   - *"Tenho um servidor Ubuntu de laboratório exposto na internet, o que devo fazer?"*
 
 ---
 
